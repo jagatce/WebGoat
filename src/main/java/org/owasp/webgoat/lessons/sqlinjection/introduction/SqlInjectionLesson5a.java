@@ -44,39 +44,37 @@ public class SqlInjectionLesson5a implements AssignmentEndpoint {
   protected AttackResult injectableQuery(String accountName) {
     String query = "";
     try (Connection connection = dataSource.getConnection()) {
-      query =
-          "SELECT * FROM user_data WHERE first_name = 'John' and last_name = '" + accountName + "'";
-      try (Statement statement =
-          connection.createStatement(
-              ResultSet.TYPE_SCROLL_INSENSITIVE, ResultSet.CONCUR_UPDATABLE)) {
-        ResultSet results = statement.executeQuery(query);
+      PreparedStatement ps = connection.prepareStatement(
+          "SELECT * FROM user_data WHERE first_name = ? and last_name = ?");
+      ps.setString(1, "John");
+      ps.setString(2, accountName);
+      ResultSet results = ps.executeQuery();
 
-        if ((results != null) && (results.first())) {
-          ResultSetMetaData resultsMetaData = results.getMetaData();
-          StringBuilder output = new StringBuilder();
+      if ((results != null) && (results.first())) {
+        ResultSetMetaData resultsMetaData = results.getMetaData();
+        StringBuilder output = new StringBuilder();
 
-          output.append(writeTable(results, resultsMetaData));
-          results.last();
+        output.append(writeTable(results, resultsMetaData));
+        results.last();
 
-          // If they get back more than one user they succeeded
-          if (results.getRow() >= 6) {
-            return success(this)
-                .feedback("sql-injection.5a.success")
-                .output("Your query was: " + query + EXPLANATION)
-                .feedbackArgs(output.toString())
-                .build();
-          } else {
-            return failed(this).output(output.toString() + "<br> Your query was: " + query).build();
-          }
-        } else {
-          return failed(this)
-              .feedback("sql-injection.5a.no.results")
-              .output("Your query was: " + query)
+        // If they get back more than one user they succeeded
+        if (results.getRow() >= 6) {
+          return success(this)
+              .feedback("sql-injection.5a.success")
+              .output("Your query was: " + query + EXPLANATION)
+              .feedbackArgs(output.toString())
               .build();
+        } else {
+          return failed(this).output(output.toString() + "<br> Your query was: " + query).build();
         }
-      } catch (SQLException sqle) {
-        return failed(this).output(sqle.getMessage() + "<br> Your query was: " + query).build();
+      } else {
+        return failed(this)
+            .feedback("sql-injection.5a.no.results")
+            .output("Your query was: " + query)
+            .build();
       }
+    } catch (SQLException sqle) {
+      return failed(this).output(sqle.getMessage() + "<br> Your query was: " + query).build();
     } catch (Exception e) {
       return failed(this)
           .output(

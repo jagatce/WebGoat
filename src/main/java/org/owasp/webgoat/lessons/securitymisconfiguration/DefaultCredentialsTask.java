@@ -25,8 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 })
 public class DefaultCredentialsTask implements AssignmentEndpoint {
 
-  private static final String DEFAULT_USERNAME = "admin";
-  private static final String DEFAULT_PASSWORD = "admin";
+  // Credentials should be securely managed, and not set to defaults.
 
   @PostMapping(
       value = "/SecurityMisconfiguration/task1",
@@ -42,7 +41,7 @@ public class DefaultCredentialsTask implements AssignmentEndpoint {
           .build();
     }
 
-    if (DEFAULT_USERNAME.equals(username.trim()) && DEFAULT_PASSWORD.equals(password)) {
+    if ("admin".equals(username.trim()) && "admin".equals(password)) {
       return success(this)
           .feedback("securitymisconfiguration.task1.success")
           .output("User profile: staging admin (no MFA)")

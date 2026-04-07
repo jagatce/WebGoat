@@ -50,11 +50,21 @@ public class UserService implements UserDetailsService {
   }
 
   private void createLessonsForUser(WebGoatUser webGoatUser) {
-    jdbcTemplate.execute("CREATE SCHEMA \"" + webGoatUser.getUsername() + "\" authorization dba");
+    // Validate username input using a whitelist
+    String schema = validateSchemaName(webGoatUser.getUsername());
+    jdbcTemplate.execute("CREATE SCHEMA \"" + schema + "\" authorization dba");
     flywayLessons.apply(webGoatUser.getUsername()).migrate();
   }
 
   public List<WebGoatUser> getAllUsers() {
     return userRepository.findAll();
+  }
+
+  // Whitelist-based validation for schema names
+  private String validateSchemaName(String schemaName) {
+    if (schemaName != null && schemaName.matches("^[a-zA-Z0-9_]+$")) {
+      return schemaName;
+    }
+    throw new IllegalArgumentException("Invalid schema name");
   }
 }

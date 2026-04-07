@@ -17,7 +17,11 @@ public class OpenRedirectRealRedirect {
 
   @GetMapping("/OpenRedirect/realRedirect")
   public ModelAndView real(@RequestParam("url") String url) {
-    // Intentionally vulnerable: no validation
-    return new ModelAndView("redirect:" + url);
+    // Only allow redirect to relative paths
+    if (url != null && (url.startsWith("/") || !url.matches("^(http|https):.*"))) {
+        return new ModelAndView("redirect:" + url);
+    } else {
+        return new ModelAndView("error"); // or handle invalid redirect
+    }
   }
 }

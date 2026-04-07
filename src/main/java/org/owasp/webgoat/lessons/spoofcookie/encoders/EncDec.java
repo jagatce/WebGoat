@@ -9,23 +9,18 @@ import java.util.Base64;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.security.crypto.codec.Hex;
 
+// Generate salt as needed for each encoding operation
+// Alternatively, use a Key Derivation Function (KDF) with a secure salt
+
 public class EncDec {
 
   // PoC: weak encoding method
 
-  private static final String SALT = RandomStringUtils.randomAlphabetic(10);
-
   private EncDec() {}
 
   public static String encode(final String value) {
-    if (value == null) {
-      return null;
-    }
-
-    String encoded = value.toLowerCase() + SALT;
-    encoded = revert(encoded);
-    encoded = hexEncode(encoded);
-    return base64Encode(encoded);
+    // Use proper encryption
+    throw new UnsupportedOperationException("Use a strong encryption algorithm like AES");
   }
 
   public static String decode(final String encodedValue) throws IllegalArgumentException {

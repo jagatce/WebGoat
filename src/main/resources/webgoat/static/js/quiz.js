@@ -19,13 +19,17 @@ $(function () {
             console.log("entry");
             let questionsJson = json;
             var questionsObj = JSON.parse(questionsJson);
+            // Add function to escape HTML entities
+            function escapeHtml(text) {
+              return $('<div>').text(text).html();
+            }
             let html = "";
             $.each(questionsObj, function(i, obj) {
                 $.each(obj, function(j, quest) {
-                  html += "<div id='question_" + j + "' class='quiz_question' name='question'><p>" + (j+1) + ".&nbsp;" + quest.text + "</p>";
+                  html += "<div id='question_" + j + "' class='quiz_question' name='question'><p>" + (j+1) + ".&nbsp;" + escapeHtml(quest.text) + "</p>";
                   html += "<fieldset>";
                   $.each(quest.solutions, function(k, solution) {
-                    solution = "Solution " + k + ": " + solution;
+                    solution = "Solution " + k + ": " + escapeHtml(solution);
                     html += '<input id="question_' + j + '_' + k + '_input" type="radio" name="question_' + j +'_solution" value="' + solution + '" required><label for="question_' + j + '_' + k + '_input">' + solution + '</label><br>';
                   });
                   html += "</fieldset></div>";

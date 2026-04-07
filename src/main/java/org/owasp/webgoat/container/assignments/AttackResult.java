@@ -42,7 +42,7 @@ public class AttackResult {
       String assignment,
       boolean attemptWasMade) {
     this.lessonCompleted = lessonCompleted;
-    this.feedback = feedback;
+    this.feedback = escapeJson(feedback);
     this.feedbackArgs = feedbackArgs;
     this.output = output;
     this.outputArgs = outputArgs;

@@ -17,13 +17,13 @@ function search(arg) {
         if (arg.length>2 && lessonLowerCase.includes(arg.toLowerCase())) {
             if (arg.length<7 && arg.toLowerCase().includes('sql')) {
                 elementId = 'A3Injection-SQLInjectionintro';
-                document.getElementById('search').value='sql injection';
+                document.getElementById('search').value = sanitize(arg); // use sanitize() to process input
             } else if (arg.length<9 && arg.toLowerCase().includes('pass')) {
                 elementId = 'A7IdentityAuthFailure-Passwordreset';
-                document.getElementById('search').value='password';
+                document.getElementById('search').value = sanitize(arg); // use sanitize() to process input
             } else {
                 elementId = lesson.childNodes[0].id;
-                document.getElementById('search').value=lessonLowerCase;
+                document.getElementById('search').value = sanitize(lessonLowerCase); // use sanitize() to process input
             }
         } else {
             return;

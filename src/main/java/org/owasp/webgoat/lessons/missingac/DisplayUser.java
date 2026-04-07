@@ -31,8 +31,8 @@ public class DisplayUser {
   protected String genUserHash(String username, String password, String passwordSalt)
       throws Exception {
     MessageDigest md = MessageDigest.getInstance("SHA-256");
-    // salting is good, but static & too predictable ... short too for a salt
-    String salted = password + passwordSalt + username;
+    // Use a unique salt per user, loaded from a user property, not a shared (static) value
+    String salted = password + user.getUniqueSalt() + username;
     // md.update(salted.getBytes("UTF-8")); // Change this to "UTF-16" if needed
     byte[] hash = md.digest(salted.getBytes(StandardCharsets.UTF_8));
     return Base64.getEncoder().encodeToString(hash);

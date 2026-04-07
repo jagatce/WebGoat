@@ -6,7 +6,7 @@ define(['jquery',
 	 	Backbone){
 
 	return Backbone.Model.extend({
-		url: function() { return 'service/lessoninfo.mvc/' + this.lesson; },
+		url: function() { return 'service/lessoninfo.mvc/' + encodeURIComponent(this.lesson); },
 
 		initialize: function (options) {
             this.lesson = options.lesson;

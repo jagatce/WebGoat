@@ -18,6 +18,7 @@
           target="_blank"
           successCallback=""
           th:action="@{/csrf/basic-get-flag}">
+        <input type="hidden" name="csrf_token" value="${csrfToken}"/>
         <input name="csrf" type="hidden" value="false"/>
         <input type="submit" name="submit"/>
 
@@ -36,6 +37,8 @@
               method="POST" name="form2"
               successCallback=""
               th:action="@{/csrf/confirm-flag-1}">
+
+            <input type="hidden" name="csrf_token" value="${csrfToken}"/>
 
             Confirm Flag Value:
             <input type="text" length="6" name="confirmFlagVal" value=""/>
@@ -148,6 +151,7 @@
                                   prepareData="feedback"
                                   th:action="@{/csrf/feedback/message}"
                                   contentType="application/json">
+                                <input type="hidden" name="csrf_token" value="${csrfToken}"/>
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="form-group">
@@ -214,6 +218,8 @@
               method="POST" name="form2"
               th:action="@{/csrf/feedback}">
 
+            <input type="hidden" name="csrf_token" value="${csrfToken}"/>
+
             Confirm Flag Value:
             <input type="text" length="6" name="confirmFlagVal" value=""/>
 
@@ -237,6 +243,8 @@
         <form class="attack-form" accept-charset="UNKNOWN" id="confirm-flag-login"
               method="POST" name="form2"
               th:action="@{/csrf/login}">
+
+            <input type="hidden" name="csrf_token" value="${csrfToken}"/>
 
             Press the button below when your are logged in as the other user<br/>
 

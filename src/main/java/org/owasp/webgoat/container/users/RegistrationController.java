@@ -27,6 +27,7 @@ public class RegistrationController {
 
   private final UserValidator userValidator;
   private final UserService userService;
+  private final org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
   @GetMapping("/registration")
   public String showForm(UserForm userForm) {
@@ -52,7 +53,7 @@ public class RegistrationController {
       new SecurityContextLogoutHandler().logout(request, response, auth);
     }
 
-    userService.addUser(userForm.getUsername(), userForm.getPassword());
+    userService.addUser(userForm.getUsername(), passwordEncoder.encode(userForm.getPassword()));
     request.login(userForm.getUsername(), userForm.getPassword());
 
     return "redirect:/attack";
@@ -62,7 +63,7 @@ public class RegistrationController {
   public String registrationOAUTH(Authentication authentication, HttpServletRequest request)
       throws ServletException {
     log.info("register oauth user in database");
-    userService.addUser(authentication.getName(), UUID.randomUUID().toString());
+    userService.addOauthUser(authentication.getName()); // Or use a flag to disable password login
     return "redirect:/welcome.mvc";
   }
 }

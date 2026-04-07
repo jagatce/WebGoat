@@ -11,6 +11,7 @@ import static org.owasp.webgoat.container.assignments.AttackResultBuilder.succes
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.PreparedStatement;
 import java.sql.Statement;
 import org.owasp.webgoat.container.LessonDataSource;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
@@ -45,8 +46,9 @@ public class SqlInjectionLesson2 implements AssignmentEndpoint {
 
   protected AttackResult injectableQuery(String query) {
     try (var connection = dataSource.getConnection()) {
-      Statement statement = connection.createStatement(TYPE_SCROLL_INSENSITIVE, CONCUR_READ_ONLY);
-      ResultSet results = statement.executeQuery(query);
+      PreparedStatement pstmt = connection.prepareStatement("SELECT * FROM employee WHERE department = ?", TYPE_SCROLL_INSENSITIVE, CONCUR_READ_ONLY);
+      pstmt.setString(1, query); // assign extracted/safe value from 'query'
+      ResultSet results = pstmt.executeQuery();
       StringBuilder output = new StringBuilder();
 
       results.first();

@@ -18,8 +18,11 @@ public class WebWolfRedirect {
 
   @GetMapping("/WebWolf")
   public ModelAndView openWebWolf() {
+    // Only allow safe, pre-validated URLs
     var url = applicationContext.getEnvironment().getProperty("webwolf.url");
-
+    if (url == null || !url.startsWith("http://localhost")) {
+      throw new IllegalArgumentException("Invalid redirect URL");
+    }
     return new ModelAndView("redirect:" + url + "/home");
   }
 }

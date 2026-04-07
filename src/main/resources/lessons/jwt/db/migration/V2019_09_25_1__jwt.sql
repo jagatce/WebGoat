@@ -3,5 +3,5 @@ CREATE TABLE jwt_keys(
   key varchar(20)
 );
 
-INSERT INTO jwt_keys VALUES ('webgoat_key', 'qwertyqwerty1234');
-INSERT INTO jwt_keys VALUES ('webwolf_key', 'doesnotreallymatter');
+-- Insert of sensitive key removed. Refer to secure key vault.
+-- Insert of sensitive key removed. Refer to secure key vault.

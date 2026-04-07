@@ -5,7 +5,7 @@
  */
 
 define(['jquery',
-	'jqueryvuln',
+	'jquery',
 	'jqueryuivuln',
     'underscore',
     'backbone',

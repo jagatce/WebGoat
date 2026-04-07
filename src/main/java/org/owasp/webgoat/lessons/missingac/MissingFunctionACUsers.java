@@ -51,11 +51,15 @@ public class MissingFunctionACUsers {
       path = {"access-control/users"},
       consumes = "application/json")
   @ResponseBody
-  public ResponseEntity<List<DisplayUser>> usersService() {
-    return ResponseEntity.ok(
-        userRepository.findAllUsers().stream()
-            .map(user -> new DisplayUser(user, PASSWORD_SALT_SIMPLE))
-            .collect(Collectors.toList()));
+  public ResponseEntity<List<DisplayUser>> usersService(@CurrentUsername String username) {
+    var currentUser = userRepository.findByUsername(username);
+    if (currentUser != null && currentUser.isAdmin()) {
+      return ResponseEntity.ok(
+          userRepository.findAllUsers().stream()
+              .map(user -> new DisplayUser(user, PASSWORD_SALT_ADMIN))
+              .collect(Collectors.toList()));
+    }
+    return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
   }
 
   @GetMapping(

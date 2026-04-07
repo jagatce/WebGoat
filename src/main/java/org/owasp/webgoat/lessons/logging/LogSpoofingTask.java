@@ -22,7 +22,7 @@ public class LogSpoofingTask implements AssignmentEndpoint {
   @ResponseBody
   public AttackResult completed(@RequestParam String username, @RequestParam String password) {
     if (Strings.isEmpty(username)) {
-      return failed(this).output(username).build();
+      return failed(this).output(username.replaceAll("[\r\n]", "")).build();
     }
     username = username.replace("\n", "<br/>");
     if (username.contains("<p>") || username.contains("<div>")) {

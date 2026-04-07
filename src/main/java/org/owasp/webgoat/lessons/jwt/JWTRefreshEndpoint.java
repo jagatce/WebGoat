@@ -93,7 +93,7 @@ public class JWTRefreshEndpoint implements AssignmentEndpoint {
       String user = (String) claims.get("user");
       if ("Tom".equals(user)) {
         if ("none".equals(jwt.getHeader().get("alg"))) {
-          return ok(success(this).feedback("jwt-refresh-alg-none").build());
+          return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         return ok(success(this).build());
       }

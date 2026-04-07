@@ -52,7 +52,7 @@ public class IDORLogin implements AssignmentEndpoint {
     if (idorUserInfo.containsKey(username)) {
       if ("tom".equals(username) && idorUserInfo.get("tom").get("password").equals(password)) {
         lessonSession.setValue("idor-authenticated-as", username);
-        lessonSession.setValue("idor-authenticated-user-id", idorUserInfo.get(username).get("id"));
+        lessonSession.setValue("idor-authenticated-user-id", idorUserInfo.get("tom").get("id"));
         return success(this).feedback("idor.login.success").feedbackArgs(username).build();
       } else {
         return failed(this).feedback("idor.login.failure").build();

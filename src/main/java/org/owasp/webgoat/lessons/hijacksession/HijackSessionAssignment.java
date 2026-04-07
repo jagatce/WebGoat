@@ -47,14 +47,9 @@ public class HijackSessionAssignment implements AssignmentEndpoint {
       HttpServletResponse response) {
 
     Authentication authentication;
-    if (StringUtils.isEmpty(cookieValue)) {
-      authentication =
-          provider.authenticate(
-              Authentication.builder().name(username).credentials(password).build());
-      setCookie(response, authentication.getId());
-    } else {
-      authentication = provider.authenticate(Authentication.builder().id(cookieValue).build());
-    }
+    // Always authenticate using username/password and issue a new cookie
+    authentication = provider.authenticate(Authentication.builder().name(username).credentials(password).build());
+    setCookie(response, authentication.getId());
 
     if (authentication.isAuthenticated()) {
       return success(this).build();

@@ -48,7 +48,11 @@ public class ProfileUploadBase implements AssignmentEndpoint {
     File uploadDirectory = cleanupAndCreateDirectoryForUser(username);
 
     try {
-      var uploadedFile = new File(uploadDirectory, fullName);
+      String safeFullName = FilenameUtils.getName(fullName);
+      if (safeFullName.contains("..") || safeFullName.contains("/") || safeFullName.contains("\\")) {
+        return failed(this).feedback("invalid filename").build();
+      }
+      var uploadedFile = new File(uploadDirectory, safeFullName);
       uploadedFile.createNewFile();
       FileCopyUtils.copy(file.getBytes(), uploadedFile);
 

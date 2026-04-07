@@ -82,7 +82,9 @@ public class Salaries {
           json.add(employeeJson);
         }
         Node node = nodes.item(i);
-        employeeJson.put(node.getNodeName(), node.getTextContent());
+        if (!(node.getNodeName().equals("SSN") || node.getNodeName().equals("Salary"))) {
+            employeeJson.put(node.getNodeName(), node.getTextContent());
+        } // SSN and Salary are not added to response
       }
     } catch (XPathExpressionException e) {
       log.error("Unable to parse xml", e);

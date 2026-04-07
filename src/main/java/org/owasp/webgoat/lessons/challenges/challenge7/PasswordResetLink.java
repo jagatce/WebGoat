@@ -5,6 +5,7 @@
 package org.owasp.webgoat.lessons.challenges.challenge7;
 
 import java.util.Random;
+import java.security.SecureRandom;
 
 /**
  * WARNING: DO NOT CHANGE FILE WITHOUT CHANGING .git contents
@@ -15,7 +16,11 @@ public class PasswordResetLink {
     Random random = new Random();
     if (username.equalsIgnoreCase("admin")) {
       // Admin has a fix reset link
-      random.setSeed(key.length());
+      try {
+        random = SecureRandom.getInstanceStrong();
+      } catch (Exception e) {
+        throw new RuntimeException("SecureRandom instance not available", e);
+      }
     }
     return scramble(random, scramble(random, scramble(random, MD5.getHashString(username))));
   }

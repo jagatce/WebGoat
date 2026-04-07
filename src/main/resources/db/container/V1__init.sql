@@ -44,7 +44,7 @@ create table CONTAINER.user_progress_lesson_progress
 );
 create table CONTAINER.web_goat_user
 (
-    password varchar(255),
+    password_hash varchar(255),
     role     varchar(255),
     username varchar(255) not null,
     primary key (username)

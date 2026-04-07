@@ -135,13 +135,15 @@ public class AsciiDoctorTemplateResolver extends FileTemplateResolver {
       return browserLocale.getLanguage();
     } else {
       String langHeader = request.getHeader(HttpHeaders.ACCEPT_LANGUAGE);
-      if (null != langHeader) {
-        log.debug("browser locale {}", langHeader);
-        return langHeader.substring(0, 2);
-      } else {
-        log.debug("browser default english");
-        return "en";
+      if (langHeader != null && langHeader.length() >= 2 && langHeader.matches("[a-zA-Z-]+")) {
+          String candidateLang = langHeader.substring(0, 2).toLowerCase();
+          if (Set.of("en", "es", "fr", "de").contains(candidateLang)) {
+              log.debug("browser locale {}", candidateLang);
+              return candidateLang;
+          }
       }
+      log.debug("browser default english");
+      return "en";
     }
   }
 }

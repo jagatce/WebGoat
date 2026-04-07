@@ -38,6 +38,11 @@ public class ProfileUploadRemoveUserInput extends ProfileUploadBase {
   public AttackResult uploadFileHandler(
       @RequestParam("uploadedFileRemoveUserInput") MultipartFile file,
       @CurrentUsername String username) {
-    return super.execute(file, file.getOriginalFilename(), username);
+    String originalFilename = file.getOriginalFilename();
+    // Add validation to disallow directory traversal
+    if (originalFilename != null && (originalFilename.contains("..") || originalFilename.contains("/"))) {
+        return AttackResult.error().output("Invalid file name").build();
+    }
+    return super.execute(file, originalFilename, username);
   }
 }

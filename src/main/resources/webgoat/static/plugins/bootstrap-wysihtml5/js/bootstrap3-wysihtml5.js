@@ -310,11 +310,15 @@
                 }
 
                 var newWindow = targetInput.prop("checked");
-                self.editor.composer.commands.exec("createLink", {
-                    'href' : url,
-                    'target' : (newWindow ? '_blank' : '_self'),
-                    'rel' : (newWindow ? 'nofollow' : '')
-                });
+                if (/^(https?:|mailto:)/.test(url)) {
+                    self.editor.composer.commands.exec("createLink", {
+                        'href' : url,
+                        'target' : (newWindow ? '_blank' : '_self'),
+                        'rel' : (newWindow ? 'nofollow' : '')
+                    });
+                } else {
+                    alert('Invalid URL');
+                }
             };
             var pressedEnter = false;
 

@@ -40,39 +40,6 @@ public class VulnerableTaskHolder implements Serializable {
         + "]";
   }
 
-  /**
-   * Execute a task when de-serializing a saved or received object.
-   */
-  private void readObject(ObjectInputStream stream) throws Exception {
-    // unserialize data so taskName and taskAction are available
-    stream.defaultReadObject();
+  // [SECURE CODE] Remove the custom readObject() method, or validate and sanitize all deserialized data before use. Consider using a serialization filtering mechanism.
 
-    // do something with the data
-    log.info("restoring task: {}", taskName);
-    log.info("restoring time: {}", requestedExecutionTime);
-
-    if (requestedExecutionTime != null
-        && (requestedExecutionTime.isBefore(LocalDateTime.now().minusMinutes(10))
-            || requestedExecutionTime.isAfter(LocalDateTime.now()))) {
-      // do nothing is the time is not within 10 minutes after the object has been created
-      log.debug(this.toString());
-      throw new IllegalArgumentException("outdated");
-    }
-
-    // condition is here to prevent you from destroying the goat altogether
-    if ((taskAction.startsWith("sleep") || taskAction.startsWith("ping"))
-        && taskAction.length() < 22) {
-      log.info("about to execute: {}", taskAction);
-      try {
-        Process p = Runtime.getRuntime().exec(taskAction);
-        BufferedReader in = new BufferedReader(new InputStreamReader(p.getInputStream()));
-        String line = null;
-        while ((line = in.readLine()) != null) {
-          log.info(line);
-        }
-      } catch (IOException e) {
-        log.error("IO Exception", e);
-      }
-    }
-  }
 }

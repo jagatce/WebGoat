@@ -25,10 +25,20 @@ public class HttpBasicsLesson implements AssignmentEndpoint {
     if (!person.isBlank()) {
       return success(this)
           .feedback("http-basics.reversed")
-          .feedbackArgs(new StringBuilder(person).reverse().toString())
+          .feedbackArgs(escapeHtml(new StringBuilder(person).reverse().toString()))
           .build();
     } else {
       return failed(this).feedback("http-basics.empty").build();
     }
+  }
+
+  private String escapeHtml(String input) {
+    if (input == null) return null;
+    return input
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace("\"", "&quot;")
+        .replace("'", "&#x27;");
   }
 }

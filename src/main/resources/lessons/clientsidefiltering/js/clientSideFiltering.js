@@ -3,7 +3,7 @@ var dataFetched = false;
 function selectUser() {
 
     var newEmployeeID = $("#UserSelect").val();
-    document.getElementById("employeeRecord").innerHTML = document.getElementById(newEmployeeID).innerHTML;
+    document.getElementById("employeeRecord").textContent = document.getElementById(newEmployeeID).textContent;
 }
 
 function fetchUserData() {
@@ -15,27 +15,52 @@ function fetchUserData() {
 
 function ajaxFunction(userId) {
     $.get("clientSideFiltering/salaries?userId=" + userId, function (result, status) {
-        var html = "<table border = '1' width = '90%' align = 'center'";
-        html = html + '<tr>';
-        html = html + '<td>UserID</td>';
-        html = html + '<td>First Name</td>';
-        html = html + '<td>Last Name</td>';
-        html = html + '<td>SSN</td>';
-        html = html + '<td>Salary</td>';
+        // Use DOM methods to set validated text, not innerHTML with untrusted strings.
+        // Example: create elements and set .textContent for each value.
+        // See fix description for more details.
+        var table = document.createElement('table');
+        table.border = '1';
+        table.width = '90%';
+        table.align = 'center';
+
+        var headerRow = document.createElement('tr');
+        var headers = ['UserID', 'First Name', 'Last Name', 'SSN', 'Salary'];
+        headers.forEach(function(header) {
+            var th = document.createElement('td');
+            th.textContent = header;
+            headerRow.appendChild(th);
+        });
+        table.appendChild(headerRow);
 
         for (var i = 0; i < result.length; i++) {
-            html = html + '<tr id = "' + result[i].UserID + '"</tr>';
-            html = html + '<td>' + result[i].UserID + '</td>';
-            html = html + '<td>' + result[i].FirstName + '</td>';
-            html = html + '<td>' + result[i].LastName + '</td>';
-            html = html + '<td>' + result[i].SSN + '</td>';
-            html = html + '<td>' + result[i].Salary + '</td>';
-            html = html + '</tr>';
+            var row = document.createElement('tr');
+            row.id = result[i].UserID;
+
+            var tdUserID = document.createElement('td');
+            tdUserID.textContent = result[i].UserID;
+            row.appendChild(tdUserID);
+
+            var tdFirstName = document.createElement('td');
+            tdFirstName.textContent = result[i].FirstName;
+            row.appendChild(tdFirstName);
+
+            var tdLastName = document.createElement('td');
+            tdLastName.textContent = result[i].LastName;
+            row.appendChild(tdLastName);
+
+            var tdSSN = document.createElement('td');
+            tdSSN.textContent = result[i].SSN;
+            row.appendChild(tdSSN);
+
+            var tdSalary = document.createElement('td');
+            tdSalary.textContent = result[i].Salary;
+            row.appendChild(tdSalary);
+
+            table.appendChild(row);
         }
-        html = html + '</tr></table>';
 
         var newdiv = document.createElement("div");
-        newdiv.innerHTML = html;
+        newdiv.appendChild(table);
         var container = document.getElementById("hiddenEmployeeRecords");
         container.appendChild(newdiv);
     });

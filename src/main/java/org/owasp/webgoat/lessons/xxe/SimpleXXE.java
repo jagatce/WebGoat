@@ -43,6 +43,7 @@ public class SimpleXXE implements AssignmentEndpoint {
 
   public SimpleXXE(CommentsCache comments) {
     this.comments = comments;
+    // Ensure CommentsCache disables external entities/Dtd processing in XML parser
   }
 
   @PostMapping(path = "xxe/simple", consumes = ALL_VALUE, produces = APPLICATION_JSON_VALUE)
@@ -51,7 +52,7 @@ public class SimpleXXE implements AssignmentEndpoint {
       @RequestBody String commentStr, @CurrentUser WebGoatUser user) {
     String error = "";
     try {
-      var comment = comments.parseXml(commentStr, false);
+      var comment = comments.parseXml(commentStr, true); // Pass true to securely disable XXE
       comments.addComment(comment, user, false);
       if (checkSolution(comment)) {
         return success(this).build();

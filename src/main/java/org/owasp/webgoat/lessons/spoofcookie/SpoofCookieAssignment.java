@@ -37,6 +37,9 @@ public class SpoofCookieAssignment implements AssignmentEndpoint {
   private static final Map<String, String> users =
       Map.of("webgoat", "webgoat", "admin", "admin", ATTACK_USERNAME, "apasswordfortom");
 
+  // Assume sessionTokenService is injected or available in the class
+  private final SessionTokenService sessionTokenService = new SessionTokenService();
+
   @PostMapping(path = "/SpoofCookie/login")
   @ResponseBody
   @ExceptionHandler(UnsatisfiedServletRequestParameterException.class)
@@ -70,7 +73,8 @@ public class SpoofCookieAssignment implements AssignmentEndpoint {
 
     String authPassword = users.getOrDefault(lowerCasedUsername, "");
     if (!authPassword.isBlank() && authPassword.equals(password)) {
-      String newCookieValue = EncDec.encode(lowerCasedUsername);
+      // Generate a secure random token, associate it with the username server-side, and set that as the cookie value.
+      String newCookieValue = sessionTokenService.createTokenForUser(lowerCasedUsername);
       Cookie newCookie = new Cookie(COOKIE_NAME, newCookieValue);
       newCookie.setPath("/WebGoat");
       newCookie.setSecure(true);
@@ -85,21 +89,16 @@ public class SpoofCookieAssignment implements AssignmentEndpoint {
   }
 
   private AttackResult cookieLoginFlow(String cookieValue) {
-    String cookieUsername;
-    try {
-      cookieUsername = EncDec.decode(cookieValue).toLowerCase();
-    } catch (Exception e) {
-      // for providing some instructive guidance, we won't return 4xx error here
-      return failed(this).output(e.getMessage()).build();
-    }
-    if (users.containsKey(cookieUsername)) {
-      if (cookieUsername.equals(ATTACK_USERNAME)) {
-        return success(this).build();
-      }
-      return failed(this)
-          .feedback("spoofcookie.cookie-login")
-          .output(String.format(COOKIE_INFO, cookieUsername, cookieValue))
-          .build();
+    // Decode and validate secure, random session token or JWT instead of relying on the username.
+    String cookieUsername = sessionTokenService.getUserForToken(cookieValue);
+    if (cookieUsername != null) {
+        if (cookieUsername.equals(ATTACK_USERNAME)) {
+            return success(this).build();
+        }
+        return failed(this)
+            .feedback("spoofcookie.cookie-login")
+            .output(String.format(COOKIE_INFO, cookieUsername, cookieValue))
+            .build();
     }
 
     return failed(this).feedback("spoofcookie.wrong-cookie").build();

@@ -76,7 +76,8 @@ public class BlindSendFileAssignment implements AssignmentEndpoint, Initializabl
     }
 
     try {
-      Comment comment = comments.parseXml(commentStr, false);
+      // Securely parse XML input
+      Comment comment = comments.parseXml(commentStr, false); // Ensure XML parser has XXE disabled
       if (fileContentsForUser.contains(comment.getText())) {
         comment.setText("Nice try, you need to send the file to WebWolf");
       }

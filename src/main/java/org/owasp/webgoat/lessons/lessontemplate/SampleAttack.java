@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.HtmlUtils;
 
 /** Created by jason on 1/5/17. */
 @RestController
@@ -56,8 +57,8 @@ public class SampleAttack implements AssignmentEndpoint {
     return failed(this)
         .feedback("lesson-template.sample-attack.failure-2")
         .output(
-            "Custom output for this failure scenario, usually html that will get rendered directly"
-                + " ... yes, you can self-xss if you want")
+            HtmlUtils.htmlEscape("Custom output for this failure scenario, usually html that will get rendered directly"
+                + " ... yes, you can self-xss if you want"))
         .build();
   }
 

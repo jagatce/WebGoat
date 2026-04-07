@@ -135,8 +135,11 @@ define(['jquery',
 
             this.restartLesson = function() {
                 var self=this;
+                // Example fix:
+                // If you have a whitelist of allowed lesson names
+                var safeName = allowedLessonNames.includes(self.name) ? self.name : 'defaultLesson';
                 $.ajax({
-                    url: 'service/restartlesson.mvc/' + encodeURIComponent(self.name),
+                    url: 'service/restartlesson.mvc/' + encodeURIComponent(safeName),
                     method:'GET'
                 }).done(function(lessonLink) {
                     self.loadLesson(self.name);

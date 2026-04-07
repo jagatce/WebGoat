@@ -54,7 +54,12 @@ public class JWTHeaderJKUEndpoint implements AssignmentEndpoint {
       try {
         var decodedJWT = JWT.decode(token);
         var jku = decodedJWT.getHeaderClaim("jku");
-        var jwkProvider = new JwkProviderBuilder(new URL(jku.asString())).build();
+        // Only allow requests to JKU domains you trust
+        var jkuString = jku.asString();
+        if (!jkuString.startsWith("https://your-trusted-domain/")) {
+            throw new SecurityException("Untrusted JKU domain.");
+        }
+        var jwkProvider = new JwkProviderBuilder(new URL(jkuString)).build();
         var jwk = jwkProvider.get(decodedJWT.getKeyId());
         var algorithm = Algorithm.RSA256((RSAPublicKey) jwk.getPublicKey());
         JWT.require(algorithm).build().verify(decodedJWT);
