@@ -58,6 +58,7 @@ public class LessonTemplateResolver extends FileTemplateResolver {
 
   private byte[] loadAndCache(String templateName) {
     try {
+      if (!templateName.matches("[a-zA-Z0-9_-]+.html")) throw new IllegalArgumentException("Invalid templateName");
       var resource =
           resourceLoader.getResource("classpath:/" + templateName).getInputStream().readAllBytes();
       resources.put(templateName, resource);

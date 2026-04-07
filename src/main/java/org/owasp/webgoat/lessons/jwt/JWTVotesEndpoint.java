@@ -52,7 +52,7 @@ import org.springframework.web.bind.annotation.RestController;
 })
 public class JWTVotesEndpoint implements AssignmentEndpoint {
 
-  public static final String JWT_PASSWORD = TextCodec.BASE64.encode("victory");
+  public static final String JWT_PASSWORD = System.getenv("JWT_SECRET");
   private static String validUsers = "TomJerrySylvester";
 
   private static int totalVotes = 38929;
@@ -104,7 +104,7 @@ public class JWTVotesEndpoint implements AssignmentEndpoint {
   public void login(@RequestParam("user") String user, HttpServletResponse response) {
     if (validUsers.contains(user)) {
       Claims claims = Jwts.claims().setIssuedAt(Date.from(Instant.now().plus(Duration.ofDays(10))));
-      claims.put("admin", "false");
+      // Consider not storing authority claims in the JWT; store only user identity and retrieve privileges from the server-side store
       claims.put("user", user);
       String token =
           Jwts.builder()

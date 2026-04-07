@@ -28,6 +28,10 @@ public class JWTController {
       produces = APPLICATION_JSON_VALUE)
   public JWTToken decode(@RequestBody MultiValueMap<String, String> formData) {
     var jwt = formData.getFirst("token");
+    // Validate and authenticate secretKey here
+    if (!isTrustedSecretKey(formData.getFirst("secretKey"))) {
+        throw new SecurityException("Untrusted secret key");
+    }
     var secretKey = formData.getFirst("secretKey");
     var jwks = formData.getFirst("jwks");
     return JWTToken.decode(jwt, secretKey, jwks);
@@ -38,9 +42,12 @@ public class JWTController {
       consumes = APPLICATION_FORM_URLENCODED_VALUE,
       produces = APPLICATION_JSON_VALUE)
   public JWTToken encode(@RequestBody MultiValueMap<String, String> formData) {
-    var header = formData.getFirst("header");
-    var payload = formData.getFirst("payload");
-    var secretKey = formData.getFirst("secretKey");
+    var header = sanitizeHeader(formData.getFirst("header"));
+    var payload = sanitizePayload(formData.getFirst("payload"));
+    var secretKey = isTrustedSecretKey(formData.getFirst("secretKey")) ? formData.getFirst("secretKey") : null;
+    if (secretKey == null) {
+        throw new SecurityException("Untrusted secret key");
+    }
     return JWTToken.encode(header, payload, secretKey);
   }
 }

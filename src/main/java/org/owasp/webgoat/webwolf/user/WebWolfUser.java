@@ -21,7 +21,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 public class WebWolfUser implements UserDetails {
 
   @Id private String username;
-  private String password;
+  private String passwordHash;
   @Transient private User user;
 
   protected WebWolfUser() {}

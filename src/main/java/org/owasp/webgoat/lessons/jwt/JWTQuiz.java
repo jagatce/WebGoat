@@ -30,7 +30,7 @@ public class JWTQuiz implements AssignmentEndpoint {
     String[] givenAnswers = {question_0_solution[0], question_1_solution[0]};
 
     for (int i = 0; i < solutions.length; i++) {
-      if (givenAnswers[i].contains(solutions[i])) {
+      if (givenAnswers[i].equals(solutions[i])) {
         // answer correct
         correctAnswers++;
         guesses[i] = true;

@@ -31,14 +31,18 @@ public class Assignment1 implements AssignmentEndpoint {
     boolean ipAddressKnown = true;
     boolean passwordCorrect =
         "admin".equals(username)
-            && PASSWORD
-                .replace("1234", String.format("%04d", ImageServlet.PINCODE))
-                .equals(password);
+            && getPasswordFromSecureSource().equals(password);
     if (passwordCorrect && ipAddressKnown) {
       return success(this).feedback("challenge.solved").feedbackArgs(flags.getFlag(1)).build();
     } else if (passwordCorrect) {
       return failed(this).feedback("ip.address.unknown").build();
     }
     return failed(this).build();
+  }
+  
+  private String getPasswordFromSecureSource() {
+    // Retrieve the password securely, e.g., from environment variables or secure storage
+    String password = System.getenv("CHALLENGE1_PASSWORD");
+    return password != null ? password : "";
   }
 }

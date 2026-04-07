@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /** Task showing exposed actuator/admin endpoints leaking secrets. */
 @RestController
@@ -30,11 +31,11 @@ public class ActuatorExposureTask implements AssignmentEndpoint {
   @GetMapping(
       value = "/SecurityMisconfiguration/task3/actuator/env",
       produces = MediaType.APPLICATION_JSON_VALUE)
+  @PreAuthorize("hasRole('ADMIN')")
   public Map<String, Object> actuatorEnv() {
     return Map.of(
         "name", "webgoat-staging",
         "profiles", new String[] {"staging", "debug"},
-        "systemApiKey", LEAKED_API_KEY,
         "features", Map.of("betaUi", true, "payments", false));
   }
 

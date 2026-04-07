@@ -34,10 +34,12 @@ $(document).ready(function () {
         $("#list").empty();
         $.get('csrf/review', function (result, status) {
             for (var i = 0; i < result.length; i++) {
-                var comment = html.replace('USER', result[i].user);
-                comment = comment.replace('DATETIME', result[i].dateTime);
-                comment = comment.replace('COMMENT', result[i].text);
-                comment = comment.replace('STARS', result[i].stars)
+                // Ensure to properly sanitize/escape all user-controlled content before insertion
+                function escapeHTML(str) { return String(str).replace(/[&<>"']/g, function(m) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;','\'':'&#39;'}[m]); }); }
+                var comment = html.replace('USER', escapeHTML(result[i].user));
+                comment = comment.replace('DATETIME', escapeHTML(result[i].dateTime));
+                comment = comment.replace('COMMENT', escapeHTML(result[i].text));
+                comment = comment.replace('STARS', escapeHTML(result[i].stars));
                 $("#list").append(comment);
             }
 

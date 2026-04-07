@@ -50,7 +50,9 @@ public class ResetLinkAssignmentForgotPassword implements AssignmentEndpoint {
       @RequestParam String email, HttpServletRequest request, @CurrentUsername String username) {
     String resetLink = UUID.randomUUID().toString();
     ResetLinkAssignment.resetLinks.add(resetLink);
-    String host = request.getHeader(HttpHeaders.HOST);
+    String host = "example.com:8080"; // Use a server-side fixed value, OR
+    // Validate the host header against allowed values if dynamic host is necessary
+    // String host = validateHostHeader(request.getHeader(HttpHeaders.HOST));
     if (ResetLinkAssignment.TOM_EMAIL.equals(email)
         && (host.contains(webWolfPort)
             && host.contains(webWolfHost))) { // User indeed changed the host header.

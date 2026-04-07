@@ -19,6 +19,12 @@ public class SerializationHelper {
 
   public static Object fromString(String s) throws IOException, ClassNotFoundException {
     byte[] data = Base64.getDecoder().decode(s);
+    // Validate or restrict allowed classes when deserializing!
+    // Example using ValidatingObjectInputStream from Apache Commons IO:
+    // ValidatingObjectInputStream ois = new ValidatingObjectInputStream(new ByteArrayInputStream(data));
+    // ois.accept("SafeClassName");
+    // Object o = ois.readObject();
+    // OR: Avoid using Java serialization and use a safer format like JSON.
     ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(data));
     Object o = ois.readObject();
     ois.close();

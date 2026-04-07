@@ -22,15 +22,15 @@
 		<table>
     <tr>
         <td>Date: </td>
-        <td th:text="${timestamp}"/>
+        <td th:text="${timestamp}"/> <!-- Ensure upstream escaping/validation -->
     </tr>
     <tr>
         <td>Path: </td>
-        <td th:text="${path}"/>
+        <td th:text="${path}"/> <!-- Ensure upstream escaping/validation -->
     </tr>
     <tr>
         <td>Status: </td>
-        <td th:text="${status}"/>
+        <td th:text="${status}"/> <!-- Ensure upstream escaping/validation -->
     </tr>
 </table>
 	</div>

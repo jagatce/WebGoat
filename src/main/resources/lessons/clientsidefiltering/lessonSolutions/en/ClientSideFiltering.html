@@ -53,13 +53,7 @@ following construct:<br><br></p>
 <code>
 	StringBuilder sb = new StringBuilder();<br>
 
-	sb.append("/Employees/Employee/UserID | ");<br>
-	sb.append("/Employees/Employee/FirstName | ");<br>
-	sb.append("/Employees/Employee/LastName | ");<br>
-	sb.append("/Employees/Employee/SSN | ");<br>
-	sb.append("/Employees/Employee/Salary ");<br>
-
-	String expression = sb.toString();<br>
+	sb.append("/Employees/Employee[Managers/Manager/text() = " + userId + "]<br>
 </code>
 <p>
 This string will be used for the XPath query. You have to guarantee that a manger only

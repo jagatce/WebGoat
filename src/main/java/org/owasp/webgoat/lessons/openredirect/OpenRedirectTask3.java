@@ -40,8 +40,6 @@ public class OpenRedirectTask3 implements AssignmentEndpoint {
     }
     String decoded = URLDecoder.decode(target, StandardCharsets.UTF_8);
     String lower = decoded.toLowerCase();
-    // Vulnerable heuristic: treat anything starting with protocol + webgoat.local as internal
-    boolean appearsInternal = lower.startsWith("http://webgoat.local") || lower.startsWith("https://webgoat.local");
 
     URI uri;
     try {
@@ -54,13 +52,14 @@ public class OpenRedirectTask3 implements AssignmentEndpoint {
     StringBuilder debug = new StringBuilder();
     debug.append("Raw: ").append(escape(target)).append("\n");
     debug.append("Decoded: ").append(escape(decoded)).append("\n");
-    debug.append("AppearsInternal: ").append(appearsInternal).append("\n");
+    boolean isValidInternal = (realHost != null && INTERNAL_HOSTS.contains(realHost.toLowerCase()));
+    debug.append("AppearsInternal: ").append(isValidInternal).append("\n");
     debug.append("RealHost: ").append(escape(String.valueOf(realHost))).append("\n");
     if (token != null) {
       debug.append("Token: ").append(escape(token)).append("\n");
     }
 
-    if (appearsInternal && realHost != null && !INTERNAL_HOSTS.contains(realHost.toLowerCase())) {
+    if (!isValidInternal && realHost != null) {
       return success(this)
           .feedback("openredirect.success3")
           .output(debug.append("Bypassed flawed normalization, real host external").toString())

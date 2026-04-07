@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.security.Principal;
+
 @RestController
 @AssignmentHints({
   "access-control.hash.hint6",
@@ -38,12 +40,12 @@ public class MissingFunctionACYourHashAdmin implements AssignmentEndpoint {
       path = "/access-control/user-hash-fix",
       produces = {"application/json"})
   @ResponseBody
-  public AttackResult admin(String userHash) {
-    // current user should be in the DB
-    // if not admin then return 403
-
-    var user = userRepository.findByUsername("Jerry");
-    var displayUser = new DisplayUser(user, PASSWORD_SALT_ADMIN);
+  public AttackResult admin(String userHash, Principal principal) {
+    var currentUser = userRepository.findByUsername(principal.getName());
+    if (!currentUser.isAdmin()) {
+      return failed(this).feedback("access-control.hash.unauthorized").build();
+    }
+    var displayUser = new DisplayUser(currentUser, PASSWORD_SALT_ADMIN);
     if (userHash.equals(displayUser.getUserHash())) {
       return success(this).feedback("access-control.hash.success").build();
     } else {

@@ -29,6 +29,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.apache.commons.text.StringEscapeUtils;
 
 @RestController
 public class StoredXssComments implements AssignmentEndpoint {
@@ -80,7 +81,9 @@ public class StoredXssComments implements AssignmentEndpoint {
     comment.setDateTime(LocalDateTime.now().format(fmt));
     comment.setUser(username);
 
+    comment.setText(StringEscapeUtils.escapeHtml4(comment.getText()));
     comments.add(comment);
+
     userComments.put(username, comments);
 
     if (comment.getText().contains(phoneHomeString)) {

@@ -34,9 +34,7 @@ public class OpenRedirectTask2 implements AssignmentEndpoint {
     if (url == null || url.isBlank()) {
       return failed(this).feedback("openredirect.failure2").output("Empty value").build();
     }
-    if (!url.contains("webgoat")) {
-      return failed(this).feedback("openredirect.failure2").output("Must contain 'webgoat'").build();
-    }
+    // Removed naive 'webgoat' substring check; only validate against allowed hosts
     if (!(url.startsWith("http://") || url.startsWith("https://"))) {
       return failed(this).feedback("openredirect.failure2").output("Needs absolute URL with http/https").build();
     }

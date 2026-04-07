@@ -29,7 +29,7 @@ public class SqlOnlyInputValidation implements AssignmentEndpoint {
   @PostMapping("/SqlOnlyInputValidation/attack")
   @ResponseBody
   public AttackResult attack(@RequestParam("userid_sql_only_input_validation") String userId) {
-    if (userId.contains(" ")) {
+    if (!userId.matches("^\\d+$")) {
       return failed(this).feedback("SqlOnlyInputValidation-failed").build();
     }
     AttackResult attackResult = lesson6a.injectableQuery(userId);

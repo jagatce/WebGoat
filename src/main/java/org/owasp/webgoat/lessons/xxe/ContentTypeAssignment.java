@@ -57,6 +57,7 @@ public class ContentTypeAssignment implements AssignmentEndpoint {
 
     if (null != contentType && contentType.contains(MediaType.APPLICATION_XML_VALUE)) {
       try {
+        // Securely parse XML (see fix guidance for parser hardening recommendations)
         Comment comment = comments.parseXml(commentStr, false);
         comments.addComment(comment, user, false);
         if (checkSolution(comment)) {

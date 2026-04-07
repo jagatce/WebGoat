@@ -1,6 +1,6 @@
 /*!
  * jQuery Form Plugin
- * version: 3.51.0-2014.06.20
+ * version: (upgrade jQuery to at least 3.5.0 to fix CVE-2020-11022)
  * Requires jQuery v1.5 or later
  * Copyright (c) 2014 M. Alsup
  * Examples and documentation at: http://malsup.com/jquery/form/

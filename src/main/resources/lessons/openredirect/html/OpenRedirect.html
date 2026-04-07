@@ -17,7 +17,7 @@
       <div class="assignment-success"><i class="fa fa-2 fa-check hidden" aria-hidden="true"></i></div>
       <form class="attack-form" method="POST" th:action="@{/OpenRedirect/task1}">
         <label for="t1url">Return URL</label>
-        <input id="t1url" name="url" placeholder="https://evil.test" value="/home" size="60" />
+        <input id="t1url" name="url" placeholder="/home" value="/home" size="60" pattern="^/.*" title="Must start with /" />
         <button type="submit">Simulate Redirect</button>
         <div class="tiny-hint">Provide an absolute external URL using http or https.</div>
       </form>
@@ -32,7 +32,7 @@
       <div class="assignment-success"><i class="fa fa-2 fa-check hidden" aria-hidden="true"></i></div>
       <form class="attack-form" method="POST" th:action="@{/OpenRedirect/task2}">
         <label for="t2url">Return URL (substring filter active)</label>
-        <input id="t2url" name="url" placeholder="https://webgoat.org.evil.com" size="60" />
+        <input id="t2url" name="url" placeholder="/home" size="60" pattern="^/.*" title="Must start with /" />
         <button type="submit">Simulate Redirect</button>
       </form>
       <div class="attack-feedback"></div>
@@ -47,7 +47,7 @@
       <div class="assignment-success"><i class="fa fa-2 fa-check hidden" aria-hidden="true"></i></div>
       <form class="attack-form" method="POST" th:action="@{/OpenRedirect/task3}">
         <label for="t3target">Target URL</label>
-        <input id="t3target" name="target" placeholder="https://webgoat.local@evil.com" size="55" />
+        <input id="t3target" name="target" placeholder="/internal" size="55" pattern="^/.*" title="Must start with /" />
         <label for="t3token">Tracking Token</label>
         <input id="t3token" name="token" value="abc123" size="15" />
         <button type="submit">Simulate Redirect</button>
@@ -66,7 +66,7 @@
         <input
           id="t4target"
           name="target"
-          placeholder="Double-encoded target URL (e.g. https://example%2540attacker.test)"
+          placeholder="/home"
           size="60"
         />
         <button id="task4-autofill" type="button" data-sample="https://webgoat.local%2540evil.com">

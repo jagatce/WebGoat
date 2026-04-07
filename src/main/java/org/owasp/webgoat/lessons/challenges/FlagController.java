@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class FlagController implements AssignmentEndpoint {
 
+  private static final int MAX_FLAG_INDEX = 10; // Adjust as appropriate for your application
+
   private final Flags flags;
 
   public FlagController(Flags flags) {
@@ -27,6 +29,10 @@ public class FlagController implements AssignmentEndpoint {
   @PostMapping(path = "/challenge/flag/{flagNumber}")
   @ResponseBody
   public AttackResult postFlag(@PathVariable int flagNumber, @RequestParam String flag) {
+    // Validate flagNumber within expected bounds before using
+    if (flagNumber < 0 || flagNumber > MAX_FLAG_INDEX) {
+        return failed(this).feedback("challenge.flag.invalid").build();
+    }
     var expectedFlag = flags.getFlag(flagNumber);
     if (expectedFlag.isCorrect(flag)) {
       return success(this).feedback("challenge.flag.correct").build();

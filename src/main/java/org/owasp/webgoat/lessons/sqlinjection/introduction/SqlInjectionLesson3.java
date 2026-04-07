@@ -13,6 +13,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
 import org.owasp.webgoat.container.LessonDataSource;
 import org.owasp.webgoat.container.assignments.AssignmentEndpoint;
 import org.owasp.webgoat.container.assignments.AssignmentHints;
@@ -44,7 +45,13 @@ public class SqlInjectionLesson3 implements AssignmentEndpoint {
           connection.createStatement(TYPE_SCROLL_INSENSITIVE, CONCUR_READ_ONLY)) {
         Statement checkStatement =
             connection.createStatement(TYPE_SCROLL_INSENSITIVE, CONCUR_READ_ONLY);
-        statement.executeUpdate(query);
+        // Example replacement using PreparedStatement for parameterized statements
+        String validatedDepartment = "Sales"; // Example: restrict to only allow 'Sales'
+        String validatedLastName = "Barnett"; // Example: restrict to only allow 'Barnett'
+        PreparedStatement ps = connection.prepareStatement("UPDATE employees SET department = ? WHERE last_name = ?");
+        ps.setString(1, validatedDepartment);
+        ps.setString(2, validatedLastName);
+        ps.executeUpdate();
         ResultSet results =
             checkStatement.executeQuery("SELECT * FROM employees WHERE last_name='Barnett';");
         StringBuilder output = new StringBuilder();

@@ -8,7 +8,9 @@ $(document).ready(function () {
     $(".attr,.attr2").on("click", function () {
         var clase = $(this).attr("class");
 
-        $("." + clase).removeClass("active");
+        if (/^[a-zA-Z0-9_-]+$/.test(clase)) {
+            $("." + clase).removeClass("active");
+        }
         $(this).addClass("active");
     })
 

@@ -11,10 +11,10 @@ define(['jquery',
 
                 getFlights:function() {
                     var fromField = $('#travelFrom');
-                    var toField = $('#travelTo');
+                    var toField = $('#travelTo'); // Please sanitize if value used in output
                     var xml = '<?xml version="1.0"?>' +
                         '<searchForm>' +
-                        '  <from>' + fromField.value() + '</from>' +
+                        '  <from>' + _.escape(fromField.value()) + '</from>' +
                         '</searchForm>';
                     return xml;
                 },

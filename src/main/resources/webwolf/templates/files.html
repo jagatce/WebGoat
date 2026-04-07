@@ -56,7 +56,7 @@
         </thead>
         <tbody>
         <tr th:each="f : ${files}">
-            <td><a th:id="fileLink" th:href="@{'/' + ${f.link}}" th:text="${f.name}">link</a>
+            <td><a th:id="fileLink" th:href="@{'/' + ${f.link}}" th:text="${#strings.escapeXml(f.name)}">link</a>
             </td>
             <td th:text="${f.size}">size</td>
             <td th:text="${f.creationTime}">creation time</td>

@@ -42,8 +42,9 @@ public class OpenRedirectTask1 implements AssignmentEndpoint {
       if (host == null) {
         return failed(this).feedback("openredirect.failure1").output("Host could not be determined").build();
       }
-      if (INTERNAL_HOSTS.contains(host.toLowerCase())) {
-        return failed(this).feedback("openredirect.failure1").output("Internal host: " + host).build();
+      // Only allow redirecting to pre-approved hosts
+      if (!INTERNAL_HOSTS.contains(host.toLowerCase())) {
+        return failed(this).feedback("openredirect.failure1").output("Host not allowed").build();
       }
       return success(this).feedback("openredirect.success1").output("Would redirect to: " + escape(url)).build();
     } catch (URISyntaxException e) {

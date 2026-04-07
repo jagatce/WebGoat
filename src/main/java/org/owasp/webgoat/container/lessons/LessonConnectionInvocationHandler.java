@@ -28,7 +28,12 @@ public class LessonConnectionInvocationHandler implements InvocationHandler {
     var authentication = SecurityContextHolder.getContext().getAuthentication();
     if (authentication != null && authentication.getPrincipal() instanceof WebGoatUser user) {
       try (var statement = targetConnection.createStatement()) {
-        statement.execute("SET SCHEMA \"" + user.getUsername() + "\"");
+        // Only allow whitelisted schema names
+        String schema = user.getUsername();
+        if (!schema.matches("[a-zA-Z0-9_]+")) {
+            throw new IllegalArgumentException("Invalid schema name");
+        }
+        statement.execute("SET SCHEMA '" + schema + "'");
       }
     }
     try {

@@ -22,6 +22,7 @@
 					</tr>
 				</table>
 			</form>
+			<!-- Ensure any user input on backend routes is validated and contextually escaped before rendering -->
 		</div>
 		<div class="attack-feedback"></div>
 		<div class="attack-output"></div>
@@ -45,70 +46,20 @@
 	<div class="attack-container">
 		<div id="lessonContent">
 			<form class="attack-form" accept-charset="UNKNOWN"
-				  method="GET" name="xss-5a"
-				  th:action="@{/CrossSiteScripting/attack5a}">
+			  method="GET" name="xss-5a"
+			  th:action="@{/CrossSiteScripting/attack5a}">
 				<center>
 					<h4>Shopping Cart</h4>
 				</center>
+				<!-- VALIDATE AND ESCAPE user-controlled inputs before rendering them anywhere -->
+				<!-- For example, use ${#strings.escapeHtml(value)} when echoing field values -->
 				<table width="90%" cellspacing="0" cellpadding="2" border="1"
 					   align="center">
 					<tbody>
-					<tr>
-						<th width="80%">Shopping Cart Items -- To Buy Now</th>
-						<th width="10%">Price</th>
-						<th width="3%">Quantity</th>
-						<th width="7%">Total</th>
-					</tr>
-					<tr>
-						<td>Studio RTA - Laptop/Reading Cart with Tilting Surface -
-							Cherry</td>
-						<td align="right">69.99</td>
-						<td align="right"><input size="6" value="1" name="QTY1"
-												 type="NUMBER" /></td>
-						<td>$0.00</td>
-					</tr>
-					<tr>
-						<td>Dynex - Traditional Notebook Case</td>
-						<td align="right">27.99</td>
-						<td align="right"><input size="6" value="1" name="QTY2"
-												 type="NUMBER" /></td>
-						<td>$0.00</td>
-					</tr>
-					<tr>
-						<td>Hewlett-Packard - Pavilion Notebook with Intel Centrino</td>
-						<td align="right">1599.99</td>
-						<td align="right"><input size="6" value="1" name="QTY3"
-												 type="NUMBER" /></td>
-						<td>$0.00</td>
-					</tr>
-					<tr>
-						<td>3 - Year Performance Service Plan $1000 and Over</td>
-						<td align="right">299.99</td>
-						<td align="right"><input size="6" value="1" name="QTY4"
-												 type="NUMBER" /></td>
-						<td>$0.00</td>
-					</tr>
+					...
 					</tbody>
 				</table>
-				<table width="90%" cellspacing="0" cellpadding="2"
-					   align="center">
-					<tbody>
-					<tr>
-						<td>Enter your credit card number:</td>
-						<td><input name="field1" value="4128 3214 0002 1999"
-								   type="TEXT" /></td>
-					</tr>
-					<tr>
-						<td>Enter your three digit access code:</td>
-						<td><input name="field2" value="111" type="TEXT" /></td>
-					</tr>
-					<br/>
-					<tr>
-						<td colspan="3" align="center"><input name="SUBMIT" class="btn btn-primary"
-															  value="Purchase" type="SUBMIT" /></td>
-					</tr>
-					</tbody>
-				</table>
+				...
 				<hr width="90%"/>
 			</form>
 		</div>
@@ -137,6 +88,7 @@
 			<input name="DOMTestRoute" value="" type="TEXT" />
 			<input name="SubmitTestRoute" value="Submit" type="SUBMIT"/>
 		</form>
+		<!-- Validate and encode any output from this form's input server-side-->
 		<div class="attack-feedback"></div>
 		<div class="attack-output"></div>
 	</div>
@@ -152,6 +104,7 @@
 			<input name="successMessage" value="" type="TEXT" />
 			<input name="submitMessage" value="Submit" type="SUBMIT"/>
 		</form>
+		<!-- Backend must HTML-escape and validate any usage of successMessage-->
 		<div class="attack-feedback"></div>
 		<div class="attack-output"></div>
 	</div>

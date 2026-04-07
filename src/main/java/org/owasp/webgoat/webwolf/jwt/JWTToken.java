@@ -149,9 +149,7 @@ public class JWTToken {
   private static boolean validateWithSharedSecret(String secretKey, String jwt) {
     JwtConsumer jwtConsumer =
         new JwtConsumerBuilder()
-            .setSkipAllValidators()
             .setVerificationKey(new HmacKey(secretKey.getBytes(UTF_8)))
-            .setRelaxVerificationKeyValidation()
             .build();
     try {
       jwtConsumer.processToClaims(jwt);

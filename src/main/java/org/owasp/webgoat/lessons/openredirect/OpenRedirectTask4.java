@@ -83,10 +83,11 @@ public class OpenRedirectTask4 implements AssignmentEndpoint {
     boolean hostChanged =
         secondHost != null && (firstHost == null || !firstHost.equalsIgnoreCase(secondHost));
 
-    if (appearsInternal && secondHostExternal && hostChanged) {
+    // Only allow if after all decoding the host is still internal
+    if (appearsInternal && !secondHostExternal) {
       return success(this)
           .feedback("openredirect.success4")
-          .output(debug.append("Double decode reveals external host").toString())
+          .output(debug.append("Redirect allowed only to internal hosts after full normalization").toString())
           .build();
     }
 

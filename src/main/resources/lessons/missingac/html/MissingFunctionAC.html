@@ -37,8 +37,11 @@
                         <li class="hidden-menu-item dropdown">
                             <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Admin<span class="caret"></span></a>
                             <ul class="dropdown-menu" aria-labelledby="admin">
-                                <li><a href="access-control/users-admin-fix">Users</a></li>
-                                <li><a href="access-control/config">Config</a></li>
+                                <!-- These links should only be rendered for authorized users -->
+                                <!--
+                                <li th:if="${#authorization.expr('hasRole(''ADMIN'')')}"><a href="access-control/users-admin-fix">Users</a></li>
+                                <li th:if="${#authorization.expr('hasRole(''ADMIN'')')}"><a href="access-control/config">Config</a></li>
+                                -->
                             </ul>
                         </li>
                     </ul>

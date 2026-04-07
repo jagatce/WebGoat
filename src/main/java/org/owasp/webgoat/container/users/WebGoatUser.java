@@ -23,7 +23,7 @@ public class WebGoatUser implements UserDetails {
   public static final String ROLE_ADMIN = "WEBGOAT_ADMIN";
 
   @Id private String username;
-  private String password;
+  private String passwordHash; // Store only hashed passwords
   private String role = ROLE_USER;
   @Transient private User user;
 

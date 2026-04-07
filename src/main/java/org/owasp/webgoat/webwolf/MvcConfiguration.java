@@ -22,7 +22,9 @@ public class MvcConfiguration implements WebMvcConfigurer {
 
   @Override
   public void addResourceHandlers(ResourceHandlerRegistry registry) {
-    registry.addResourceHandler("/files/**").addResourceLocations("file:///" + fileLocation + "/");
+    // Validate fileLocation here before use
+    String safeLocation = validateFileLocation(fileLocation);
+    registry.addResourceHandler("/files/**").addResourceLocations("file:///" + safeLocation + "/");
 
     registry.addResourceHandler("/css/**").addResourceLocations("classpath:/webwolf/static/css/");
     registry.addResourceHandler("/js/**").addResourceLocations("classpath:/webwolf/static/js/");
@@ -48,6 +50,22 @@ public class MvcConfiguration implements WebMvcConfigurer {
     File file = new File(fileLocation);
     if (!file.exists()) {
       file.mkdirs();
+    }
+  }
+
+  // Helper method to validate fileLocation
+  private String validateFileLocation(String location) {
+    try {
+      // Define a base directory for allowed files
+      File baseDir = new File(System.getProperty("user.home"), "webwolf_files");
+      File canonicalBase = baseDir.getCanonicalFile();
+      File canonicalLocation = new File(location).getCanonicalFile();
+      if (!canonicalLocation.getPath().startsWith(canonicalBase.getPath())) {
+        throw new IllegalArgumentException("Invalid file location: " + location);
+      }
+      return canonicalLocation.getPath();
+    } catch (Exception e) {
+      throw new IllegalArgumentException("Invalid file location: " + location, e);
     }
   }
 }

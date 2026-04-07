@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.owasp.encoder.Encode;
 
 @RestController
 public class SecurityQuestionAssignment implements AssignmentEndpoint {
@@ -78,7 +79,7 @@ public class SecurityQuestionAssignment implements AssignmentEndpoint {
     if (answer.isPresent()) {
       triedQuestions.incr(question);
       if (triedQuestions.isComplete()) {
-        return success(this).output("<b>" + answer + "</b>").build();
+        return success(this).output("<b>" + Encode.forHtml(answer.orElse("")) + "</b>").build();
       }
     }
     return informationMessage(this)

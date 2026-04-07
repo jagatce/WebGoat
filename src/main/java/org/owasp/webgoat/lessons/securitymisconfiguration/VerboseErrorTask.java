@@ -30,20 +30,7 @@ public class VerboseErrorTask implements AssignmentEndpoint {
 
   @GetMapping(value = "/SecurityMisconfiguration/task2/trigger", produces = MediaType.TEXT_PLAIN_VALUE)
   public ResponseEntity<String> triggerError() {
-    String stackTrace =
-        "2025-03-21 09:42:11,012 ERROR [staging] com.webgoat.DebugController - Null pointer while rendering template\n"
-            + "java.lang.NullPointerException: Cannot invoke \"Object.toString()\" because \"ctx" + "\" is null\n"
-            + "\tat com.webgoat.DebugController.render(DebugController.java:94)\n"
-            + "\tat org.springframework.mvc.DispatcherServlet.doDispatch(DispatcherServlet.java:1101)\n"
-            + "\tat ...\n"
-            + "\nENVIRONMENT=staging\n"
-            + "DEBUG_MODE=true\n"
-            + "DB_USER=staging_user\n"
-            + "DB_PASSWORD=staging_password123\n"
-            + "SYSTEM_API_TOKEN="
-            + LEAKED_TOKEN
-            + "\n";
-    return ResponseEntity.ok(stackTrace);
+    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("An internal error occurred.");
   }
 
   @GetMapping(value = "/SecurityMisconfiguration/task2/config", produces = MediaType.APPLICATION_JSON_VALUE)

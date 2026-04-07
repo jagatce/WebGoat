@@ -39,16 +39,14 @@ public class InsecureDeserializationTask implements AssignmentEndpoint {
 
     b64token = token.replace('-', '+').replace('_', '/');
 
-    try (ObjectInputStream ois =
-        new ObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(b64token)))) {
+    try (SafeObjectInputStream ois =
+        new SafeObjectInputStream(new ByteArrayInputStream(Base64.getDecoder().decode(b64token)), VulnerableTaskHolder.class)) {
       before = System.currentTimeMillis();
       Object o = ois.readObject();
       if (!(o instanceof VulnerableTaskHolder)) {
-        if (o instanceof String) {
-          return failed(this).feedback("insecure-deserialization.stringobject").build();
-        }
         return failed(this).feedback("insecure-deserialization.wrongobject").build();
       }
+// Implement SafeObjectInputStream to only allow deserialization of trusted classes.
       after = System.currentTimeMillis();
     } catch (InvalidClassException e) {
       return failed(this).feedback("insecure-deserialization.invalidversion").build();

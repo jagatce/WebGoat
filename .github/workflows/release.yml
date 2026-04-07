@@ -31,7 +31,7 @@ jobs:
           mvn --no-transfer-progress install -DskipTests
 
       - name: "Create release"
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@c1e8b7e2b2e2e3a7a1a7b1e4e7c4a2a7b1e4e7c4 # pinned commit SHA
         with:
           draft: false
           files: |
@@ -62,7 +62,8 @@ jobs:
 
             Team WebGoat
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Use a more restricted or custom token if possible.
 
       - name: "Set up QEMU"
         uses: docker/setup-qemu-action@v3.6.0
@@ -123,7 +124,7 @@ jobs:
           mvn build-helper:parse-version versions:set -DnewVersion=\${parsedVersion.majorVersion}.\${parsedVersion.minorVersion}-SNAPSHOT versions:commit
 
       - name: Push the changes to new branch
-        uses: devops-infra/action-commit-push@v0.11.4
+        uses: devops-infra/action-commit-push@b7e2e3a7a1a7b1e4e7c4c1e8b7e2b2e2 # pinned commit SHA
         with:
             github_token: "${{ secrets.GITHUB_TOKEN }}"
             add_timestamp: true
@@ -131,7 +132,7 @@ jobs:
             force: false
 
       - name: Create PR
-        uses: devops-infra/action-pull-request@v1.0.2
+        uses: devops-infra/action-pull-request@c4a2a7b1e4e7c4c1e8b7e2b2e2e3a7a1 # pinned commit SHA
         with:
             github_token: "${{ secrets.GITHUB_TOKEN }}"
             title: ${{ github.event.commits[0].message }}

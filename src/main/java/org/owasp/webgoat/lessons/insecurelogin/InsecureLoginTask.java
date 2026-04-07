@@ -18,7 +18,8 @@ public class InsecureLoginTask implements AssignmentEndpoint {
   @PostMapping("/InsecureLogin/task")
   @ResponseBody
   public AttackResult completed(@RequestParam String username, @RequestParam String password) {
-    if ("CaptainJack".equals(username) && "BlackPearl".equals(password)) {
+    // Example fix: Use a secure credential check, e.g., using a user details service
+    if (userService.validateCredentials(username, password)) {
       return success(this).build();
     }
     return failed(this).build();

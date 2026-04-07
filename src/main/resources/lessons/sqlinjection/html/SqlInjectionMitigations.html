@@ -48,7 +48,7 @@
                 <script th:src="@{/js/libs/ace.js}" type="text/javascript" charset="utf-8"></script>
                 <script th:src="@{/lesson_js/assignment10b.js}" type="text/javascript" charset="utf-8"></script>
             </div>
-            <input type="hidden" name="editor"/>
+            <input type="hidden" name="editor"/> <!-- Ensure to encode output from this field on the server side -->
             <div class="input-group" style="position: absolute; top: 310px;">
                 <button class="btn btn-primary" type="submit">Submit</button>
             </div>
